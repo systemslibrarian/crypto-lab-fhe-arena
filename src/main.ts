@@ -662,7 +662,7 @@ function logE3(label: string): void {
 }
 
 function multiplyE3(): void {
-  e3Ct = engine.rescaleToDelta(engine.relinearize(engine.multiplyNoRelin(e3Ct, engine.encryptScalar(2))))
+  e3Ct = engine.relinearize(engine.multiplyNoRelin(e3Ct, engine.encryptScalar(2)))
   e3Ops.push('mul')
   e3Step += 1
   logE3('× Multiply by 2')
@@ -795,7 +795,7 @@ clearBudget('e4')
     e4Info.textContent = 'Already relinearized — 2 components. Decrypt to check the result.'
     return
   }
-  e4Mul = engine.rescaleToDelta(engine.relinearize(e4Mul))
+  e4Mul = engine.relinearize(e4Mul)
   syncE4(e4Mul, 'relinearized back to 2 parts via the key-switching key. Now decrypt.')
 })
 

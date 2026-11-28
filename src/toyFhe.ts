@@ -92,10 +92,6 @@ function polyMulNegacyclicRaw(a: number[], b: number[], n: number, q: number): n
   return out
 }
 
-function polyDivRound(a: number[], d: number, q: number): number[] {
-  return a.map((v) => mod(Math.round(centerLift(v, q) / d), q))
-}
-
 function encodeMessageScalar(value: number, n: number, t: number, q: number, scale: number): number[] {
   const out = zeroPoly(n)
   out[0] = mod(value, t) * scale % q
@@ -232,27 +228,6 @@ export class ToyBfvEngine {
         polyAdd(ct.components[0], c2rk0, this.params.q),
         polyAdd(ct.components[1], c2rk1, this.params.q)
       ]
-    }
-  }
-
-  /**
-   * Safety net only. BFV is scale-invariant: multiplyNoRelin already applies the
-   * round(t·raw/q) scaling and returns scale = Delta, and relinearize leaves the
-   * scale alone — so on every path this demo actually takes, this function
-   * returns its input unchanged (verified over all t*t plaintext pairs and over
-   * chained multiplications). It exists so a future op that leaves an inflated
-   * scale behind cannot silently produce wrong plaintexts.
-   */
-  rescaleToDelta(ct: InternalCiphertext): InternalCiphertext {
-    if (ct.scale <= this.delta) {
-      return ct
-    }
-
-    return {
-      ...ct,
-      components: ct.components.map((poly) => polyDivRound(poly, this.delta, this.params.q)),
-      scale: Math.max(this.delta, Math.round(ct.scale / this.delta)),
-      encoding: `Delta=${this.delta}`
     }
   }
 

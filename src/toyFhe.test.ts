@@ -6,7 +6,7 @@ import { ToyBfvEngine } from './toyFhe'
 // BFV engine over its genuine negacyclic ring arithmetic:
 //   - encrypt/decrypt round-trip (scalar + packed vector)
 //   - homomorphic addition matches plaintext (mod t)
-//   - homomorphic multiply -> relinearize -> rescale matches plaintext (mod t)
+//   - homomorphic multiply -> relinearize matches plaintext (mod t)
 //   - the noise budget is a real, monotonically-consumed measurement
 //   - randomization (same plaintext -> different ciphertext; not an IND-CPA proof)
 //   - the encrypted vote-tally application returns the true sum
@@ -75,7 +75,7 @@ describe('homomorphic addition (the cheap operation)', () => {
 })
 
 describe('homomorphic multiplication + relinearization (the costly operation)', () => {
-  it('multiply -> relinearize -> rescale decrypts to (a * b) mod t', () => {
+  it('multiply -> relinearize decrypts to (a * b) mod t', () => {
     // Repeat over independent engines: multiply burns most of the toy budget,
     // so we confirm the construction is correct across many key/noise draws.
     let correct = 0
@@ -85,11 +85,11 @@ describe('homomorphic multiplication + relinearization (the costly operation)', 
       const a = k % t
       const b = (k * 3 + 1) % t
       const raw = engine.multiplyNoRelin(engine.encryptScalar(a), engine.encryptScalar(b))
-      const ct = engine.rescaleToDelta(engine.relinearize(raw))
+      const ct = engine.relinearize(raw)
       if (engine.decryptScalar(ct) === (a * b) % t) correct += 1
     }
     // The toy multiply is exact for a single level at these parameters; require
-    // it to hold in every trial. If the tensor/rescale math regresses this drops.
+    // it to hold in every trial. If the tensor scaling regresses this drops.
     expect(correct).toBe(trials)
   })
 
@@ -97,21 +97,19 @@ describe('homomorphic multiplication + relinearization (the costly operation)', 
     const engine = new ToyBfvEngine()
     const product = engine.multiplyNoRelin(engine.encryptScalar(5), engine.encryptScalar(6))
     expect(product.components.length).toBe(3)
+    expect(product.scale).toBe(engine.delta)
     const relin = engine.relinearize(product)
     expect(relin.components.length).toBe(2)
+    expect(relin.scale).toBe(product.scale)
     // relinearization must not change the value it decrypts to
-    expect(engine.decryptScalar(engine.rescaleToDelta(relin))).toBe((5 * 6) % t)
+    expect(engine.decryptScalar(relin)).toBe((5 * 6) % t)
   })
 
   it('multiply by 0 and by 1 behave as plaintext identities', () => {
     const engine = new ToyBfvEngine()
     const seven = engine.encryptScalar(7)
-    const zero = engine.rescaleToDelta(
-      engine.relinearize(engine.multiplyNoRelin(seven, engine.encryptScalar(0)))
-    )
-    const same = engine.rescaleToDelta(
-      engine.relinearize(engine.multiplyNoRelin(seven, engine.encryptScalar(1)))
-    )
+    const zero = engine.relinearize(engine.multiplyNoRelin(seven, engine.encryptScalar(0)))
+    const same = engine.relinearize(engine.multiplyNoRelin(seven, engine.encryptScalar(1)))
     expect(engine.decryptScalar(zero)).toBe(0)
     expect(engine.decryptScalar(same)).toBe(7)
   })
@@ -157,9 +155,7 @@ describe('noise budget is a real measurement, not a decoration', () => {
       const added = engine.add(fresh, engine.encryptScalar(1))
       addRemaining += engine.noiseBudgetBits(added) / start
 
-      const multiplied = engine.rescaleToDelta(
-        engine.relinearize(engine.multiplyNoRelin(fresh, engine.encryptScalar(2)))
-      )
+      const multiplied = engine.relinearize(engine.multiplyNoRelin(fresh, engine.encryptScalar(2)))
       mulRemaining += engine.noiseBudgetBits(multiplied) / start
     }
     // Addition should retain nearly all of its budget; multiply should retain
@@ -173,9 +169,7 @@ describe('noise budget is a real measurement, not a decoration', () => {
     let ct = engine.encryptScalar(1)
     let hitZero = false
     for (let i = 0; i < 12; i += 1) {
-      ct = engine.rescaleToDelta(
-        engine.relinearize(engine.multiplyNoRelin(ct, engine.encryptScalar(1)))
-      )
+      ct = engine.relinearize(engine.multiplyNoRelin(ct, engine.encryptScalar(1)))
       if (engine.noiseBudgetBits(ct) === 0) {
         hitZero = true
         break
