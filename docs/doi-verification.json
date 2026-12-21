@@ -1,0 +1,56 @@
+{
+  "checkedUtc": "2026-12-21T14:13:44.261527+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1145/2090236.2090262",
+      "crossrefDoi": "10.1145/2090236.2090262",
+      "title": "(Leveled) fully homomorphic encryption without bootstrapping",
+      "authors": [
+        "Zvika Brakerski",
+        "Craig Gentry",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2012,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            2012,
+            1,
+            8
+          ]
+        ]
+      },
+      "publisher": "ACM",
+      "venue": "Proceedings of the 3rd Innovations in Theoretical Computer Science Conference",
+      "crossrefPages": "309-325",
+      "officialSource": "https://doi.org/10.1145/2090236.2090262",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/2090236.2090262",
+      "catalogId": "CL19300",
+      "catalogRowAtCheck": 44070,
+      "citation": "Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan. (Leveled) fully homomorphic encryption without bootstrapping. Proceedings of the 3rd Innovations in Theoretical Computer Science Conference, 2012, pp. 309-325."
+    }
+  ],
+  "otherReferences": [
+    {
+      "label": "BFV construction report",
+      "citation": "Junfeng Fan, Frederik Vercauteren. Somewhat Practical Fully Homomorphic Encryption. Cryptology ePrint Archive, Paper 2012/144, 2012.",
+      "doi": null,
+      "catalogId": "CL343",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://eprint.iacr.org/2012/144",
+      "linkLabel": "ePrint report",
+      "noDoiReason": "No DOI is displayed in the checked publication record for this report; the official ePrint identifier is retained.",
+      "note": "The Fan–Vercauteren construction report for the BFV model implemented by the lab.",
+      "title": "Somewhat Practical Fully Homomorphic Encryption",
+      "authors": [
+        "Junfeng Fan",
+        "Frederik Vercauteren"
+      ],
+      "year": 2012,
+      "catalogRowAtCheck": 453,
+      "officialMetadataSource": "https://lirias.kuleuven.be/cv?Username=u0031924",
+      "catalogDoiCellStatus": "The catalog DOI cell was read successfully and is empty. No DOI was invented; this does not establish that no DOI exists globally."
+    }
+  ]
+}

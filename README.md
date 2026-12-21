@@ -100,3 +100,14 @@ The "B" in BFV is Brakerski. The scheme is two papers: Brakerski, *Fully Homomor
 ## Noise-depth review — 15 November 2026
 
 Exhibit 3's noise callout promised that "a production ciphertext (n ≥ 4096, large q) starts with ~100+ bits of budget — enough for 10–30 multiplications". This lab's own Exhibit 5 parameter explorer contradicts that at n = 4096: its [Homomorphic Encryption Standard](https://homomorphicencryption.org/standard/) row caps `log₂(q)` at 109 bits for 128-bit classical security, and the explorer's stated depth rule — roughly 25 bits of modulus a multiplication above a ~30-bit floor — scores that degree at about 3 levels. The callout now quotes 109 bits and ~3 levels, and names n = 16384 (`log₂(q)` = 438 bits, ~16 levels) as the degree where 10–30 multiplications actually live. `e2e/claims.spec.ts` re-derives both pairs from the explorer and fails if the prose drifts from them. Exhibit 5's scheme-comparison row (BGV ~10–30 levels, BFV ~10–20) describes production parameter sets rather than n = 4096 and is unchanged.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **BFV construction report.** Junfeng Fan, Frederik Vercauteren. Somewhat Practical Fully Homomorphic Encryption. Cryptology ePrint Archive, Paper 2012/144, 2012. [ePrint report](https://eprint.iacr.org/2012/144). The Fan–Vercauteren construction report for the BFV model implemented by the lab.
+- **BGV comparison construction.** Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan. (Leveled) fully homomorphic encryption without bootstrapping. Proceedings of the 3rd Innovations in Theoretical Computer Science Conference, 2012, pp. 309-325. [doi:10.1145/2090236.2090262](https://doi.org/10.1145/2090236.2090262). The 2012 conference paper for the BGV comparison; the runnable engine is the separate BFV model.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

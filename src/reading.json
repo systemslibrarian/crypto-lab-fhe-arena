@@ -1,0 +1,21 @@
+[
+  {
+    "label": "BFV construction report",
+    "citation": "Junfeng Fan, Frederik Vercauteren. Somewhat Practical Fully Homomorphic Encryption. Cryptology ePrint Archive, Paper 2012/144, 2012.",
+    "doi": null,
+    "catalogId": "CL343",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://eprint.iacr.org/2012/144",
+    "linkLabel": "ePrint report",
+    "noDoiReason": "No DOI is displayed in the checked publication record for this report; the official ePrint identifier is retained.",
+    "note": "The Fan–Vercauteren construction report for the BFV model implemented by the lab."
+  },
+  {
+    "doi": "10.1145/2090236.2090262",
+    "citation": "Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan. (Leveled) fully homomorphic encryption without bootstrapping. Proceedings of the 3rd Innovations in Theoretical Computer Science Conference, 2012, pp. 309-325.",
+    "catalogId": "CL19300",
+    "checkedUtc": "2026-12-21",
+    "label": "BGV comparison construction",
+    "note": "The 2012 conference paper for the BGV comparison; the runnable engine is the separate BFV model."
+  }
+]
