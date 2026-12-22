@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:13:44.261527+00:00",
+  "checkedUtc": "2026-12-22T01:42:54.442235+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -29,6 +29,67 @@
       "catalogId": "CL19300",
       "catalogRowAtCheck": 44070,
       "citation": "Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan. (Leveled) fully homomorphic encryption without bootstrapping. Proceedings of the 3rd Innovations in Theoretical Computer Science Conference, 2012, pp. 309-325."
+    },
+    {
+      "doi": "10.1007/978-3-642-32009-5_50",
+      "crossrefDoi": "10.1007/978-3-642-32009-5_50",
+      "title": "Fully Homomorphic Encryption without Modulus Switching from Classical GapSVP",
+      "authors": [
+        "Zvika Brakerski"
+      ],
+      "editors": [],
+      "year": 2012,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Zvika Brakerski. Fully Homomorphic Encryption without Modulus Switching from Classical GapSVP. Advances in Cryptology — CRYPTO 2012, LNCS 7417, pp. 868–886, 2012.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-642-32009-5_50",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-32009-5_50",
+      "catalogId": "EP2012-0078",
+      "checkedUtc": "2026-12-22T01:42:54.441797+00:00",
+      "catalogRowAtCheck": 14935,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-319-70694-8_15",
+      "crossrefDoi": "10.1007/978-3-319-70694-8_15",
+      "title": "Homomorphic Encryption for Arithmetic of Approximate Numbers",
+      "authors": [
+        "Jung Hee Cheon",
+        "Andrey Kim",
+        "Miran Kim",
+        "Yongsoo Song"
+      ],
+      "editors": [],
+      "year": 2017,
+      "publisher": "Springer International Publishing",
+      "citation": "Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology — ASIACRYPT 2017, LNCS 10624, pp. 409–437, 2017.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-319-70694-8_15",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-319-70694-8_15",
+      "catalogId": "CL239",
+      "checkedUtc": "2026-12-22T01:42:54.442020+00:00",
+      "catalogRowAtCheck": 345,
+      "catalogIdentityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted."
+    },
+    {
+      "doi": "10.1007/s00145-019-09319-x",
+      "crossrefDoi": "10.1007/s00145-019-09319-x",
+      "title": "TFHE: Fast Fully Homomorphic Encryption Over the Torus",
+      "authors": [
+        "Ilaria Chillotti",
+        "Nicolas Gama",
+        "Mariya Georgieva",
+        "Malika Izabachène"
+      ],
+      "editors": [],
+      "year": 2020,
+      "publisher": "Springer Science and Business Media LLC",
+      "citation": "Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology 33, pp. 34–91, 2020.",
+      "officialSource": "https://link.springer.com/article/10.1007/s00145-019-09319-x",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/s00145-019-09319-x",
+      "catalogId": "CL269",
+      "checkedUtc": "2026-12-22T01:42:54.442226+00:00",
+      "editionNote": "Journal volume 33 is dated 2020; the article first appeared online on 25 April 2019. This citation uses the journal-volume year.",
+      "catalogRowAtCheck": 377,
+      "catalogIdentityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted."
     }
   ],
   "otherReferences": [
@@ -52,5 +113,44 @@
       "officialMetadataSource": "https://lirias.kuleuven.be/cv?Username=u0031924",
       "catalogDoiCellStatus": "The catalog DOI cell was read successfully and is empty. No DOI was invented; this does not establish that no DOI exists globally."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:42:54.442233+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1145/2090236.2090262",
+        "catalogId": "CL19300",
+        "catalogRowAtCheck": 44070,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The 2012 conference paper for the BGV comparison; the runnable engine is the separate BFV model."
+      },
+      {
+        "doi": "10.1007/978-3-642-32009-5_50",
+        "catalogId": "EP2012-0078",
+        "catalogRowAtCheck": 14935,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Brakerski’s original scale-invariant construction is a defining source for the BFV line studied here. The separately linked Fan–Vercauteren report supplies the ring-based BFV context; the browser’s tiny-parameter model is not a production implementation."
+      },
+      {
+        "doi": "10.1007/978-3-319-70694-8_15",
+        "catalogId": "CL239",
+        "catalogRowAtCheck": 345,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
+        "selectionReason": "The original CKKS construction grounds the lab’s comparison with approximate real-valued arithmetic and its separate rescaling operation. CKKS is comparison reading and is not another engine executed by this page."
+      },
+      {
+        "doi": "10.1007/s00145-019-09319-x",
+        "catalogId": "CL269",
+        "catalogRowAtCheck": 377,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
+        "selectionReason": "The published TFHE construction grounds the different homomorphic-encryption family in the comparison table and linked Blind Oracle companion. It does not turn this page’s BFV refresh illustration into TFHE bootstrapping."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work selection for privacy-preserving constructions and their implementation components. Original construction papers preferred; comparison and historical readings labeled, preprint/published editions distinguished, no new scientific review or attack work."
 }

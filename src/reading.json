@@ -17,5 +17,29 @@
     "checkedUtc": "2026-12-21",
     "label": "BGV comparison construction",
     "note": "The 2012 conference paper for the BGV comparison; the runnable engine is the separate BFV model."
+  },
+  {
+    "label": "Original scale-invariant FHE construction",
+    "citation": "Zvika Brakerski. Fully Homomorphic Encryption without Modulus Switching from Classical GapSVP. Advances in Cryptology — CRYPTO 2012, LNCS 7417, pp. 868–886, 2012.",
+    "doi": "10.1007/978-3-642-32009-5_50",
+    "catalogId": "EP2012-0078",
+    "checkedUtc": "2026-12-22",
+    "note": "Brakerski’s original scale-invariant construction is a defining source for the BFV line studied here. The separately linked Fan–Vercauteren report supplies the ring-based BFV context; the browser’s tiny-parameter model is not a production implementation."
+  },
+  {
+    "label": "CKKS approximate-arithmetic comparison",
+    "citation": "Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology — ASIACRYPT 2017, LNCS 10624, pp. 409–437, 2017.",
+    "doi": "10.1007/978-3-319-70694-8_15",
+    "catalogId": "CL239",
+    "checkedUtc": "2026-12-22",
+    "note": "The original CKKS construction grounds the lab’s comparison with approximate real-valued arithmetic and its separate rescaling operation. CKKS is comparison reading and is not another engine executed by this page."
+  },
+  {
+    "label": "TFHE companion construction",
+    "citation": "Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology 33, pp. 34–91, 2020.",
+    "doi": "10.1007/s00145-019-09319-x",
+    "catalogId": "CL269",
+    "checkedUtc": "2026-12-22",
+    "note": "The published TFHE construction grounds the different homomorphic-encryption family in the comparison table and linked Blind Oracle companion. It does not turn this page’s BFV refresh illustration into TFHE bootstrapping."
   }
 ]
