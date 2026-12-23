@@ -75,13 +75,6 @@ npm run test:a11y # Playwright: browser claim assertions (e2e/claims.spec.ts) + 
 
 `e2e/claims.spec.ts` re-checks those claims in a real browser, against the rendered page: the decryption verdict is recomputed from the integers the test types in (so no baked-in string can pass), the `Δ·m + e` reveal must be internally consistent (Δ = ⌊q/t⌋, signal + noise = what the key recovers, and the decoded answer must be what rounding that recovered value actually yields), the measured-noise column must agree with the budget-in-bits column and with the chart tooltips, the vote tally must equal the Yes chips visible on screen, and every "encrypt this first" / budget-exhausted / stale-ballot path must both reach its failure state and say why.
 
-## Related Demos
-
-- [crypto-lab-blind-oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) — TFHE bit-level FHE, the companion scheme to this integer FHE lab.
-- [crypto-lab-ckks-lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) — CKKS approximate FHE for encrypted real-valued / inference workloads.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — Paillier additive homomorphic encryption for private aggregation.
-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — ElGamal homomorphism and re-randomization.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -105,12 +98,29 @@ Exhibit 3's noise callout promised that "a production ciphertext (n ≥ 4096, la
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **BFV construction report.** Junfeng Fan, Frederik Vercauteren. Somewhat Practical Fully Homomorphic Encryption. Cryptology ePrint Archive, Paper 2012/144, 2012. [ePrint report](https://eprint.iacr.org/2012/144). The Fan–Vercauteren construction report for the BFV model implemented by the lab.
 - **BGV comparison construction.** Zvika Brakerski, Craig Gentry, Vinod Vaikuntanathan. (Leveled) fully homomorphic encryption without bootstrapping. Proceedings of the 3rd Innovations in Theoretical Computer Science Conference, 2012, pp. 309-325. [doi:10.1145/2090236.2090262](https://doi.org/10.1145/2090236.2090262). The 2012 conference paper for the BGV comparison; the runnable engine is the separate BFV model.
 - **Original scale-invariant FHE construction.** Zvika Brakerski. Fully Homomorphic Encryption without Modulus Switching from Classical GapSVP. Advances in Cryptology — CRYPTO 2012, LNCS 7417, pp. 868–886, 2012. [doi:10.1007/978-3-642-32009-5_50](https://doi.org/10.1007/978-3-642-32009-5_50). Brakerski’s original scale-invariant construction is a defining source for the BFV line studied here. The separately linked Fan–Vercauteren report supplies the ring-based BFV context; the browser’s tiny-parameter model is not a production implementation.
 - **CKKS approximate-arithmetic comparison.** Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology — ASIACRYPT 2017, LNCS 10624, pp. 409–437, 2017. [doi:10.1007/978-3-319-70694-8_15](https://doi.org/10.1007/978-3-319-70694-8_15). The original CKKS construction grounds the lab’s comparison with approximate real-valued arithmetic and its separate rescaling operation. CKKS is comparison reading and is not another engine executed by this page.
 - **TFHE companion construction.** Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology 33, pp. 34–91, 2020. [doi:10.1007/s00145-019-09319-x](https://doi.org/10.1007/s00145-019-09319-x). The published TFHE construction grounds the different homomorphic-encryption family in the comparison table and linked Blind Oracle companion. It does not turn this page’s BFV refresh illustration into TFHE bootstrapping.
+- **Homomorphic schemes and chosen-ciphertext attacks.** Jake Loftus, Alexander May, Nigel P. Smart, Frederik Vercauteren. On CCA-Secure Somewhat Homomorphic Encryption. Selected Areas in Cryptography – SAC 2011, Springer, 2012, pp. 55–72. [doi:10.1007/978-3-642-28496-0_4](https://doi.org/10.1007/978-3-642-28496-0_4). Starts from the fact that no scheme supporting a homomorphic operation can be secure against adaptive chosen-ciphertext attacks, shows that a trivial lunchtime (IND-CCA1) attack recovers the secret key of the basic Gentry scheme, and modifies a related somewhat homomorphic scheme to reach IND-CCA1. It is the research behind the README's warning that FHE ciphertexts are malleable by design and that IND-CPA security does not give CCA security.
+- **IND-CPA-D attacks on exact FHE.** Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS 2024), ACM, 2024, pp. 2505–2519. [doi:10.1145/3658644.3690341](https://doi.org/10.1145/3658644.3690341). Shows that the belief that IND-CPA and IND-CPA-D security coincide for exact schemes rests on a negligible probability of incorrect decryption, which competitive implementations give up by analysing correctness heuristically, and turns that loose correctness into indistinguishability and key-recovery attacks, implemented for BFV in OpenFHE. Exhibit 3 drives a ciphertext to decryption failure on purpose; this paper shows what an adversary who sees decrypted results can do when real parameter sets allow such failures.
+- **New IND-CPA-D attacks on BFV and BGV.** Hyeongmin Choe, Minsik Kang, Damien Stehlé. New IND-CPA-D Attacks on BFV and BGV. Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), ACM, 2026, pp. 4732–4746. [doi:10.1145/3830454.3846665](https://doi.org/10.1145/3830454.3846665). Three attacks on BFV and BGV parameters set with common heuristic correctness assumptions: one extends the bootstrapping-failure attacks of the paper above, one crafts plaintexts so that BFV plaintext-ciphertext multiplication noise outpaces its heuristic bound, and one skews the ciphertext mask so that ciphertext-ciphertext multiplication noise does. The first two recover the secret key and the third breaks indistinguishability, in experiments with HElib and OpenFHE. It is the paper behind the research note in Exhibit 3; this lab does not reproduce the attacks.
+- **Parameter security standard.** Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. [doi:10.1007/978-3-030-77287-1_2](https://doi.org/10.1007/978-3-030-77287-1_2). The 2021 book chapter of the Homomorphic Encryption Standard. Exhibit 5's parameter explorer quotes the standard's recommended log₂(q) bounds for 128-bit classical security, such as 109 bits at n = 4096 and 438 bits at n = 16384, and the README's insecure-parameter warning names it.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/)
+- [CKKS Lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -90,6 +90,98 @@
       "editionNote": "Journal volume 33 is dated 2020; the article first appeared online on 25 April 2019. This citation uses the journal-volume year.",
       "catalogRowAtCheck": 377,
       "catalogIdentityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted."
+    },
+    {
+      "doi": "10.1007/978-3-642-28496-0_4",
+      "title": "On CCA-Secure Somewhat Homomorphic Encryption",
+      "authors": [
+        "Jake Loftus",
+        "Alexander May",
+        "Nigel P. Smart",
+        "Frederik Vercauteren"
+      ],
+      "year": 2012,
+      "publisher": "Springer",
+      "venue": "Selected Areas in Cryptography – SAC 2011",
+      "pages": "55-72",
+      "catalogId": "CL19910",
+      "catalogMatch": "Exact catalog DOI, title, year and first author (catalog row CL19910).",
+      "abstractSource": "None for the chapter in OpenAlex; the note follows the abstract of the same paper's ePrint 2010/560 record in OpenAlex (https://api.openalex.org/works/W3122413168).",
+      "citation": "Jake Loftus, Alexander May, Nigel P. Smart, Frederik Vercauteren. On CCA-Secure Somewhat Homomorphic Encryption. Selected Areas in Cryptography – SAC 2011, Springer, 2012, pp. 55–72.",
+      "checkedUtc": "2026-12-23T11:53:39.948753+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-28496-0_4"
+    },
+    {
+      "doi": "10.1145/3658644.3690341",
+      "title": "Attacks Against the IND-CPA-D Security of Exact FHE Schemes",
+      "authors": [
+        "Jung Hee Cheon",
+        "Hyeongmin Choe",
+        "Alain Passelègue",
+        "Damien Stehlé",
+        "Elias Suvanto"
+      ],
+      "year": 2024,
+      "publisher": "ACM",
+      "venue": "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "2505-2519",
+      "catalogId": "CL8406",
+      "catalogMatch": "Exact catalog DOI, year and first author (catalog row CL8406); the catalog writes the title's superscript as INDCPA-D and OpenAlex as IND-CPA D.",
+      "abstractSource": "https://api.openalex.org/works/doi:10.1145/3658644.3690341",
+      "citation": "Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS 2024), ACM, 2024, pp. 2505–2519.",
+      "checkedUtc": "2026-12-23T11:53:39.948753+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3690341"
+    },
+    {
+      "doi": "10.1145/3830454.3846665",
+      "title": "New IND-CPA-D Attacks on BFV and BGV",
+      "authors": [
+        "Hyeongmin Choe",
+        "Minsik Kang",
+        "Damien Stehlé"
+      ],
+      "year": 2026,
+      "publisher": "ACM",
+      "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "4732-4746",
+      "catalogId": "CL078",
+      "catalogMatch": "Exact catalog DOI, title, year and first author (catalog row CL078).",
+      "abstractSource": "https://api.openalex.org/works/doi:10.1145/3830454.3846665",
+      "citation": "Hyeongmin Choe, Minsik Kang, Damien Stehlé. New IND-CPA-D Attacks on BFV and BGV. Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS 2026), ACM, 2026, pp. 4732–4746.",
+      "checkedUtc": "2026-12-23T11:53:39.948753+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3830454.3846665"
+    },
+    {
+      "doi": "10.1007/978-3-030-77287-1_2",
+      "title": "Homomorphic Encryption Standard",
+      "authors": [
+        "Martin Albrecht",
+        "Melissa Chase",
+        "Hao Chen",
+        "Jintai Ding",
+        "Shafi Goldwasser",
+        "Sergey Gorbunov",
+        "Shai Halevi",
+        "Jeffrey Hoffstein",
+        "Kim Laine",
+        "Kristin Lauter",
+        "Satya Lokam",
+        "Daniele Micciancio",
+        "Dustin Moody",
+        "Travis Morrison",
+        "Amit Sahai",
+        "Vinod Vaikuntanathan"
+      ],
+      "year": 2021,
+      "publisher": "Springer",
+      "venue": "Protecting Privacy through Homomorphic Encryption",
+      "pages": "31-62",
+      "catalogId": "EP2019-0939",
+      "catalogMatch": "Exact catalog DOI, title and first author; catalog year 2019 is the ePrint 2019/939 version, the DOI is the 2021 book chapter.",
+      "abstractSource": "None in OpenAlex; the note restates the parameter figures the page already quotes from this standard.",
+      "citation": "Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62.",
+      "checkedUtc": "2026-12-23T11:53:39.948753+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77287-1_2"
     }
   ],
   "otherReferences": [
@@ -149,6 +241,26 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
         "selectionReason": "The published TFHE construction grounds the different homomorphic-encryption family in the comparison table and linked Blind Oracle companion. It does not turn this page’s BFV refresh illustration into TFHE bootstrapping."
+      },
+      {
+        "doi": "10.1007/978-3-642-28496-0_4",
+        "catalogId": "CL19910",
+        "selectionReason": "The impossibility of CCA2 security for homomorphic schemes and a key-recovery lunchtime attack: the research behind the README's malleability and CCA warning."
+      },
+      {
+        "doi": "10.1145/3658644.3690341",
+        "catalogId": "CL8406",
+        "selectionReason": "IND-CPA-D indistinguishability and key-recovery attacks on exact FHE from heuristic correctness, implemented for BFV in OpenFHE."
+      },
+      {
+        "doi": "10.1145/3830454.3846665",
+        "catalogId": "CL078",
+        "selectionReason": "The published version of ePrint 2026/2546, which the Exhibit 3 research note and the README already cite."
+      },
+      {
+        "doi": "10.1007/978-3-030-77287-1_2",
+        "catalogId": "EP2019-0939",
+        "selectionReason": "The standard whose recommended log2(q) bounds Exhibit 5's parameter explorer quotes."
       }
     ]
   },
