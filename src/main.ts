@@ -31,16 +31,7 @@ app.innerHTML = `
       <div class="guide" role="note" aria-label="How to use this lab">
         <strong>Start here.</strong> Homomorphic encryption lets a server compute on data it cannot read.
         The catch is <em>noise</em>: every ciphertext carries a little, and every operation adds more — when it
-        overflows, decryption fails. Follow the path and watch the noise budget:
-        <ol class="guide-steps">
-          <li><a href="#exhibit-1">The idea</a> — compute on locked boxes.</li>
-          <li><a href="#exhibit-2">Encrypt &amp; add</a> — see the <code>Δ·m + e</code> equation that makes it work.</li>
-          <li><a href="#exhibit-3">Noise budget</a> — why multiply is far costlier than add.</li>
-          <li><a href="#exhibit-4">Multiply &amp; relinearize</a> — ciphertexts grow, then shrink; coefficient packing.</li>
-          <li><a href="#exhibit-5">BGV vs BFV vs TFHE</a> — pick the right scheme.</li>
-          <li><a href="#exhibit-6">In production</a> — where this is deployed today.</li>
-          <li><a href="#research-workbench">Research workbench</a> — integrity, total cost, correctness and sorting.</li>
-        </ol>
+        overflows, decryption fails. Follow the path below and watch the noise budget.
         <p class="legend">
           Noise-budget meter:
           <span class="legend-chip legend-healthy">healthy: ≥ 6 bits</span>
@@ -51,6 +42,18 @@ app.innerHTML = `
         </p>
       </div>
     </div>
+
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The idea</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypt &amp; add</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Noise budget</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Multiply &amp; relinearize</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> BGV vs BFV vs TFHE</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> In production</a></li>
+        <li><a class="exhibit-strip-item" href="#research-workbench"><span class="exhibit-strip-num" aria-hidden="true">07</span> Research workbench</a></li>
+      </ol>
+    </nav>
 
     <div class="exhibits">
 
@@ -977,3 +980,29 @@ resetE3()
 
 
 wireResearch(engine)
+
+// ── Exhibit strip: underline the exhibit being read ────────
+const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'))
+const stripTargets = stripLinks.map(link => document.getElementById(link.hash.slice(1)))
+let stripFrame = 0
+function markCurrentExhibit(): void {
+  stripFrame = 0
+  // An exhibit is current once its top has passed just under the sticky top bar.
+  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32
+  let current = -1
+  stripTargets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= line) current = i
+  })
+  // Past the end of the last exhibit, no cell is current.
+  const last = stripTargets[stripTargets.length - 1]
+  if (current === stripTargets.length - 1 && last && last.getBoundingClientRect().bottom < line) current = -1
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true')
+    else link.removeAttribute('aria-current')
+  })
+}
+window.addEventListener('scroll', () => {
+  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit)
+}, { passive: true })
+window.addEventListener('resize', markCurrentExhibit)
+markCurrentExhibit()
