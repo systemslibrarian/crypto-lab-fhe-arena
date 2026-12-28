@@ -45,7 +45,7 @@ export function mountFheArenaChallenge(panel: HTMLElement): void {
       solutionTitle: 'Follow the noise, then look at the parts.',
       prediction: 'Every fresh game is won: 100% success.',
       solutionExplanation:
-        'The program starts with a noise of 1 and repeats the steps of the circuit. Each doubling multiplies the noise by 2. Each multiplication multiplies it by the growth factor and by t. The program counts how often this can happen before the noise passes half of delta. An addition costs exactly one bit of the budget, and a multiplication costs 6 to 9 bits here, so a few additions still matter. The last step is about relinearization. Without it the first product has three parts. It can still be decrypted, but the next multiplication ignores the third part and gives a useless result. So at most one multiplication works, even when the budget would allow two.',
+        'The program starts with a noise of 1 and repeats the steps of the circuit. Each doubling multiplies the noise by 2. Each multiplication multiplies it by the growth factor and by t. The program counts how often this can happen before the noise passes half of delta. An addition costs exactly one bit of the budget, and a multiplication costs about 6 to 10 bits here, so a few additions still matter. The last step is about relinearization. Without it the first product has three parts. It can still be decrypted, but the next multiplication ignores the third part and gives a useless result. So at most one multiplication works, even when the budget would allow two.',
       createGame: () => createDepthGame(),
     },
     returnShape:
