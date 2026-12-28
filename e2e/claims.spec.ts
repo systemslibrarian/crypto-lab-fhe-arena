@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 /**
  * FUNCTIONAL claim gate — the counterpart to a11y.spec.ts.
@@ -358,6 +359,36 @@ test('"multiply until it breaks" reaches 0 bits and explains the failure', async
   // It must say WHY, in one of the two honest forms the source offers: either
   // the value is garbage, or this slot survived by luck and is not guaranteed.
   expect(decrypt).toMatch(/the noise overflowed and the result is garbage|correctness is no longer guaranteed/);
+});
+
+test('exhibit 3 clears decrypt evidence after each manual ciphertext change', async ({ page }) => {
+  const exhibit = page.locator('#exhibit-3');
+  const evidence = exhibit.locator('[data-e3-decrypt]');
+  const decrypt = exhibit.locator('[data-e3-dec]');
+  const unchecked = /Current ciphertext has not been checked/;
+
+  await expect(evidence).toContainText('Decrypt output: 3 (expected 3)');
+  const add = exhibit.locator('[data-e3-add]');
+  await add.focus();
+  await page.keyboard.press('Enter');
+  await expect(add).toBeFocused();
+  await expect(evidence).toHaveAttribute('role', 'alert');
+  await expect(evidence).toHaveText(unchecked);
+  expect((await new AxeBuilder({ page }).include('#exhibit-3').analyze()).violations).toEqual([]);
+  await decrypt.click();
+  await expect(evidence).toContainText('Decrypt output: 4 (expected 4)');
+
+  await exhibit.locator('[data-e3-boot]').click();
+  await expect(evidence).toHaveText(unchecked);
+  await decrypt.click();
+  await expect(evidence).toContainText('Decrypt output: 4 (expected 4)');
+
+  await exhibit.locator('[data-e3-mul]').click();
+  await expect(evidence).toHaveText(unchecked);
+  await decrypt.click();
+  await expect(evidence).toContainText('(expected 8)');
+  await exhibit.locator('[data-e3-reset]').click();
+  await expect(evidence).toContainText('Decrypt output: 3 (expected 3)');
 });
 
 test('trusted refresh needs a positive budget and preserves the decrypted value', async ({ page }) => {

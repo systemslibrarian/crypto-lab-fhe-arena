@@ -7,6 +7,7 @@ import { mountFheArenaChallenge } from './student-challenge.ts'
 const engine = new ToyBfvEngine()
 const { q, t } = engine.params
 const app = document.querySelector('#app') as HTMLDivElement
+const E3_DECRYPT_PENDING = 'Current ciphertext has not been checked. Select Attempt decrypt.'
 
 app.innerHTML = `
   <main class="app" id="main-content" tabindex="-1">
@@ -194,7 +195,7 @@ app.innerHTML = `
           <div class="budget-fill" data-e3-budget style="width:100%"></div>
         </div>
         <p data-e3-budget-label aria-live="polite">Budget: 100%</p>
-        <p data-e3-decrypt aria-live="assertive" role="alert">Decrypt output: 3</p>
+        <p data-e3-decrypt aria-live="assertive" role="alert">${E3_DECRYPT_PENDING}</p>
         <figure class="chart-wrap">
           <div class="chart" data-e3-chart role="img" aria-label="Line chart of noise budget in bits after each operation."></div>
           <figcaption>Noise budget (bits) after each operation. Addition steps are nearly flat; each multiplication drops a cliff. The dashed line is the decryption-failure floor at 0 bits.</figcaption>
@@ -656,6 +657,9 @@ function syncE3(): void {
 }
 
 function logE3(label: string): void {
+  if (e3DecEl.textContent !== E3_DECRYPT_PENDING) {
+    e3DecEl.textContent = E3_DECRYPT_PENDING
+  }
   const bits = engine.noiseBudgetBits(e3Ct)
   const noise = engine.noiseMagnitude(e3Ct)
   const health = engine.noiseHealth(e3Ct)
