@@ -202,7 +202,7 @@ app.innerHTML = `
         </figure>
         <div class="callout callout-why" role="note">
           <strong>Why multiply is so much costlier:</strong> adding two ciphertexts just adds their noise (<code>e₁ + e₂</code>).
-          Multiplying <em>cross-multiplies</em> them, so the new noise is roughly <code>e₁·(Δ·m₂) + e₂·(Δ·m₁)</code> — the noise is scaled by the message, so it grows multiplicatively. Each multiplication burns a big chunk of bits; addition barely registers.
+          Multiplying <em>cross-multiplies</em> them. After the scaling by <code>t/q</code> the new noise is roughly <code>t·(e₁·r₂ + e₂·r₁)</code>, where <code>r₁</code> and <code>r₂</code> count how often each ciphertext wrapped around <code>q</code>. So the old noise is multiplied by a large factor that depends on <code>t</code> and <code>n</code>, and hardly on the message. Each multiplication burns a big chunk of bits; addition barely registers.
         </div>
         <div class="table-wrap">
           <table aria-label="Live measured noise budget after each operation">
