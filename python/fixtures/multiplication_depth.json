@@ -1,0 +1,21 @@
+{
+ "about": "Circuits worked out by hand with n = 64 and the rule: noise after a multiplication = 24 x t x (noise x 2^doublings + 1), starting from 1. The limit is delta/2 with delta = floor(q/t). Every case is far enough from the limit for the randomness of the real noise. The page and the kit both have to reproduce them.",
+ "games": [
+  [
+   {"q": 6000001, "t": 3, "doublings": 2, "relinearize": true, "depth": 2, "why": "Noise 360, 103752, 29880648. Limit 1000000."},
+   {"q": 6000001, "t": 3, "doublings": 2, "relinearize": false, "depth": 1, "why": "The same budget, but the product keeps three parts."},
+   {"q": 52000001, "t": 13, "doublings": 0, "relinearize": true, "depth": 2, "why": "Noise 624, 195000, 60840312. Limit 2000000."},
+   {"q": 65537, "t": 5, "doublings": 1, "relinearize": true, "depth": 1, "why": "The q of the page. Noise 360, 86520. Limit 6553.5."},
+   {"q": 65537, "t": 17, "doublings": 4, "relinearize": true, "depth": 0, "why": "The q and t of the page. Four doublings first: noise 6936. Limit 1927.5."},
+   {"q": 3400001, "t": 17, "doublings": 3, "relinearize": true, "depth": 1, "why": "Noise 3672, 11985816. Limit 100000."}
+  ],
+  [
+   {"q": 180001, "t": 3, "doublings": 4, "relinearize": true, "depth": 1, "why": "Noise 1224, 1410120. Limit 30000. Without the doublings it would be 144, 10440, and two would work."},
+   {"q": 1261, "t": 7, "doublings": 0, "relinearize": true, "depth": 0, "why": "Noise 336. Limit 90."},
+   {"q": 33000001, "t": 11, "doublings": 0, "relinearize": true, "depth": 2, "why": "Noise 528, 139656, 36869448. Limit 1500000."},
+   {"q": 22001, "t": 11, "doublings": 4, "relinearize": false, "depth": 0, "why": "Noise 4488. Limit 1000. Relinearization would not help."},
+   {"q": 40000001, "t": 5, "doublings": 2, "relinearize": true, "depth": 2, "why": "Noise 600, 288120, 138297720. Limit 4000000."},
+   {"q": 28000001, "t": 7, "doublings": 1, "relinearize": false, "depth": 1, "why": "Noise 504, 169512. Limit 2000000. The budget is enough for two, but the product keeps three parts."}
+  ]
+ ]
+}

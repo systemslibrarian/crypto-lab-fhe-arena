@@ -37,6 +37,8 @@ Every number in the demo is computed by a real (toy-parameter) BFV engine over g
 
 Six exhibits: the core idea (compute on locked boxes, with a client/server trust diagram); encrypt-add-decrypt with the live `Δ·m + e` reveal and a randomized-encryption demo; the noise-budget visualizer with a live chart, animated "multiply until it breaks", and a trusted decrypt-and-re-encrypt refresh; multiplication, relinearization (2→3→2 ciphertext components) and coefficient packing (batched add); a BGV vs BFV vs TFHE comparison table, decision tree, and interactive parameter explorer; and real-world FHE deployments capped by a live encrypted vote tally.
 
+The page ends with a Python **Challenge**. Students predict how many multiplications fit into the noise budget.
+
 ## What Can Go Wrong
 
 - **Decryption-feedback research — 20 October 2026.** Ordinary encryption security (IND-CPA), correct decryption, and security when an adversary learns computation results (IND-CPA-D) are different guarantees. Choe, Kang and Stehlé report attacks on particular BFV/BGV configurations using heuristic correctness assumptions, with experiments in OpenFHE and HElib. Crafted operations can exceed heuristic noise bounds; two attacks recover keys, while a third breaks indistinguishability. Parameter tables and noise estimates alone do not establish security in this feedback model. This browser lab does not reproduce those attacks or establish that its implementation is vulnerable. [Choe, Kang and Stehlé, *New IND-CPA-D Attacks on BFV and BGV*, ePrint 2026/2546](https://eprint.iacr.org/2026/2546), received 19 October and revised 20 October 2026; accepted to ACM CCS 2026. **Demonstrated results; attack-model-conditional.**
@@ -64,16 +66,46 @@ npm install
 npm run dev
 ```
 
+## Challenge: How Many Multiplications?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-fhe-arena/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six encrypted computations, each with the ciphertext modulus `q`, the plaintext modulus `t`, the number of doublings before each multiplication, and whether the result is relinearized | a list of six whole numbers: how many multiplications still give a result that decrypts |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs every computation with the toy BFV engine of the exhibits and measures the noise budget after each multiplication.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It follows the noise with the rule on the card and compares it with half of `q / t`. |
+| The starter, which answers 0 for everything | none | In every game 0, 1 and 2 all occur. |
+| A program that forgets relinearization | none | In every game one computation has budget left but a third part that the next multiplication ignores. |
+| The best guess without the facts | 1 in 360 | The answers are drawn first, and the 360 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The Challenge uses other values of `q` and `t` than the exhibits, because with `q = 65537` and `t = 17` the answer would always be 1. The growth factor 24 on the card is a rule of thumb for this toy size, checked by measurement. It is not a formula from a paper.
+
+The rules of the game are in `src/challenge/multiplication-depth.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `fhe-arena-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Tests
 
 ```bash
-npm test          # vitest: toy-BFV crypto unit tests (round-trip, add, multiply with BFV scale correction → relinearize, noise budget, vote tally)
+npm test          # the Python kit's tests, then vitest: the Challenge and the toy-BFV crypto unit tests (round-trip, add, multiply with BFV scale correction → relinearize, noise budget, vote tally)
 npm run test:a11y # Playwright: browser claim assertions (e2e/claims.spec.ts) + axe-core WCAG A/AA gate (e2e/a11y.spec.ts, both themes)
 ```
 
 `npm test` runs the crypto unit tests in `src/toyFhe.test.ts` and does **not** collect the Playwright specs in `e2e/`. The tests assert the claims the demo makes on screen: encrypt/decrypt round-trips for every plaintext, homomorphic add and multiply match plaintext arithmetic mod *t*, relinearization shrinks 3→2 components without changing the value, the noise budget is a real measurement (multiply consumes far more than add and eventually reaches 0 bits), encryption is randomized (this is not an IND-CPA security test), and the encrypted vote tally returns the true sum.
 
 `e2e/claims.spec.ts` re-checks those claims in a real browser, against the rendered page: the decryption verdict is recomputed from the integers the test types in (so no baked-in string can pass), the `Δ·m + e` reveal must be internally consistent (Δ = ⌊q/t⌋, signal + noise = what the key recovers, and the decoded answer must be what rounding that recovered value actually yields), the measured-noise column must agree with the budget-in-bits column and with the chart tooltips, the vote tally must equal the Yes chips visible on screen, and every "encrypt this first" / budget-exhausted / stale-ballot path must both reach its failure state and say why.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ---
 

@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:13:31.596Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "178c34214fe9b65e1ca20ec07a2ced7ea4197f8cc44a586c4d58486a55882d18",
+  "baselineArtifactSha256": "da134ed874a4975f2ca54c6e53b5699f5b1795a550ef410bbf6f4c4ac5cd9028",
+  "restoredArtifactSha256": "da134ed874a4975f2ca54c6e53b5699f5b1795a550ef410bbf6f4c4ac5cd9028",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "4749237b3b4691de696359c164435f1f27725c1c613e3b0fd2174256816944ca",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/multiplication-depth.ts",
+      "artifactSha256": "c4b116a21784cea3be9eac24e7405254d5759ecc3377a4b967ee00e560fafb57",
+      "failedTest": "is won in fresh games by following the noise, and never by forgetting relinearization"
+    },
+    {
+      "name": "every circuit is relinearized",
+      "file": "src/challenge/multiplication-depth.ts",
+      "artifactSha256": "4282d653531d82816f268ecde6512c6c47f5bf0ab62f65a924deb2664abff44d",
+      "failedTest": "reproduces every circuit that was worked out by hand, with the toy engine"
+    },
+    {
+      "name": "the doublings are left out",
+      "file": "src/challenge/multiplication-depth.ts",
+      "artifactSha256": "04e05e780f7f23eb3cc37f231c0acdfc80559539ae8acc212ffbb33178d2bfcf",
+      "failedTest": "reproduces every circuit that was worked out by hand, with the toy engine"
+    },
+    {
+      "name": "every circuit uses the numbers of the page",
+      "file": "src/challenge/multiplication-depth.ts",
+      "artifactSha256": "8be741c4571480085415cb11d33b418248b9e0245d075b4178126461f354961b",
+      "failedTest": "reproduces every circuit that was worked out by hand, with the toy engine"
+    }
+  ],
+  "allKilled": true
+}

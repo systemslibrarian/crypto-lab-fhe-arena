@@ -2,6 +2,7 @@ import './style.css'
 import { researchHtml, wireResearch } from './research-ui'
 import { ToyBfvEngine, type InternalCiphertext } from './toyFhe'
 import type { Theme } from './types'
+import { mountFheArenaChallenge } from './student-challenge.ts'
 
 const engine = new ToyBfvEngine()
 const { q, t } = engine.params
@@ -52,6 +53,7 @@ app.innerHTML = `
         <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> BGV vs BFV vs TFHE</a></li>
         <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> In production</a></li>
         <li><a class="exhibit-strip-item" href="#research-workbench"><span class="exhibit-strip-num" aria-hidden="true">07</span> Research workbench</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
       </ol>
     </nav>
 
@@ -376,8 +378,13 @@ app.innerHTML = `
       </section>
       ${researchHtml}
     </div>
+
+    <!-- src/student-challenge.ts fills this section. -->
+    <section id="challenge"></section>
   </main>
 `
+
+mountFheArenaChallenge(app.querySelector<HTMLElement>('#challenge')!)
 
 function getCurrentTheme(): Theme {
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'

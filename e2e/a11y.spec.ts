@@ -7,7 +7,7 @@ import { auditControlNames, formatControlNameFailures } from './control-names';
  * way this gates them on accessibility. Scans the whole page in both themes
  * with every collapsible / [hidden] / display:none region revealed.
  *
- * This lab has no <details>. The six exhibits reveal panels by clearing the
+ * The exhibits have no <details>. The six exhibits reveal panels by clearing the
  * `hidden` attribute or an inline `display:none` on button click (e.g. the
  * exhibit-2 decryption reveal). We reveal all of them up front so their
  * contents are scanned, and neutralize animations/transitions so nothing is
@@ -23,15 +23,16 @@ async function neutralizeMotion(page: Page): Promise<void> {
 
 async function revealAll(page: Page): Promise<void> {
   await page.evaluate(() => {
-    for (const details of document.querySelectorAll('details')) {
+    // The Challenge panel hides messages that belong to no real state together. Its own test scans it.
+    for (const details of document.querySelectorAll('details:not(#challenge *)')) {
       (details as HTMLDetailsElement).open = true;
     }
     // Reveal every [hidden] region (e.g. the exhibit-2 decryption reveal).
-    for (const el of document.querySelectorAll<HTMLElement>('[hidden]')) {
+    for (const el of document.querySelectorAll<HTMLElement>('[hidden]:not(#challenge *)')) {
       el.hidden = false;
     }
     // Reveal every inline display:none region.
-    for (const el of document.querySelectorAll<HTMLElement>('[style*="display"]')) {
+    for (const el of document.querySelectorAll<HTMLElement>('[style*="display"]:not(#challenge *)')) {
       if (el.style && el.style.display === 'none') el.style.display = '';
     }
     // Reveal class-toggled panels/accordions/tabs/modals.

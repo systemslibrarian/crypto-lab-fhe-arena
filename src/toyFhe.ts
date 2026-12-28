@@ -5,7 +5,7 @@ type InternalCiphertext = ToyCiphertext & {
   message: number[]
 }
 
-type ToyParams = {
+export type ToyParams = {
   n: number
   t: number
   q: number
@@ -126,11 +126,14 @@ function trimHex(poly: number[]): string {
 }
 
 export class ToyBfvEngine {
-  readonly params = BASE_PARAMS
-  readonly delta = Math.floor(BASE_PARAMS.q / BASE_PARAMS.t)
+  readonly params: ToyParams
+  readonly delta: number
   readonly keySet: ToyKeySet
 
-  constructor() {
+  /** The exhibits use BASE_PARAMS. The Challenge brings other values of q and t. */
+  constructor(params: ToyParams = BASE_PARAMS) {
+    this.params = params
+    this.delta = Math.floor(params.q / params.t)
     const s = smallNoisePoly(this.params.n).map((v) => mod(v, this.params.q))
     const a = randomPoly(this.params.n, this.params.q)
     const s2 = polyMulNegacyclic(s, s, this.params.n, this.params.q)
