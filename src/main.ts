@@ -78,7 +78,7 @@ app.innerHTML = `
             <h3>BGV vs BFV</h3>
             <p>Both are RLWE-based integer FHE schemes whose ciphertexts accumulate noise.</p>
             <p>BGV controls noise with <em>modulus switching</em>: the modulus shrinks level-by-level to keep relative noise in check.</p>
-            <p>BFV is instead <em>scale-invariant</em>: the plaintext rides in the high-order bits (&Delta;&nbsp;=&nbsp;&lfloor;q/t&rfloor;) and every multiplication scales the tensor product by <code>t/q</code>, so the noise-to-modulus ratio stays put and no per-level modulus switching is needed. That is the scheme this lab implements, and SEAL's default mode. (<em>Rescaling</em> is CKKS's technique and manages the plaintext scale, not noise alone.)</p>
+            <p>BFV is instead <em>scale-invariant</em>: the plaintext rides in the high-order bits (&Delta;&nbsp;=&nbsp;&lfloor;q/t&rfloor;) and every multiplication scales the tensor product by <code>t/q</code>, so the plaintext scale stays at &Delta; and no per-level modulus switching is needed. The noise still grows with every multiplication, as Exhibit 3 measures. That is the scheme this lab implements, and SEAL's default mode. (<em>Rescaling</em> is CKKS's technique and manages the plaintext scale, not noise alone.)</p>
           </div>
           <div>
             <h3>Four Generations of FHE</h3>
@@ -214,7 +214,7 @@ app.innerHTML = `
           </table>
         </div>
         <div class="callout" role="note">
-          <strong>Modulus switching (BGV) &amp; scale invariance (BFV)</strong> rein in noise after each multiplication so more levels fit before exhaustion. BGV drops to a smaller modulus level by level; BFV instead keeps the plaintext in the high-order bits (&Delta;&nbsp;=&nbsp;&lfloor;q/t&rfloor;), holding the noise-to-modulus ratio steady without per-level switching. <em>Rescaling</em> is CKKS's technique, and it manages the plaintext scale rather than noise alone.
+          <strong>Modulus switching (BGV) &amp; scale invariance (BFV)</strong> are two ways to organize a leveled computation. BGV drops to a smaller modulus level by level, which shrinks the noise along with it; BFV instead keeps the plaintext in the high-order bits (&Delta;&nbsp;=&nbsp;&lfloor;q/t&rfloor;) and keeps one modulus, so the noise grows toward the fixed limit &Delta;/2. <em>Rescaling</em> is CKKS's technique, and it manages the plaintext scale rather than noise alone.
           Under the 2018 standard profile used in Exhibit 5, n&nbsp;=&nbsp;4096 has a recommended bound of <code>log₂(q)</code> = 109 bits. This lab’s depth heuristic gives about 3 levels there and about 16 levels at n&nbsp;=&nbsp;16384 (log₂(q) = 438 bits). Actual depth depends on the parameters and circuit.
           <strong>Trusted refresh</strong> uses the secret key to decrypt the current ciphertext, then encrypts that value again. It is available while the budget is positive. FHE bootstrapping instead evaluates decryption homomorphically while the ciphertext can still be decrypted correctly.
         </div>
@@ -344,7 +344,7 @@ app.innerHTML = `
             <h3>Private database queries</h3>
             <p>PIR (Private Information Retrieval) returns a record without revealing which one was requested. Real system: Spiral, which composes two lattice-based homomorphic encryption schemes &mdash; Regev and Gentry-Sahai-Waters &mdash; rather than BFV (Menon &amp; Wu, <a href="https://eprint.iacr.org/2022/368">Spiral: Fast, High-Rate Single-Server PIR via FHE Composition</a>, IEEE S&amp;P 2022, pp. 930&ndash;947).</p>
             <h3>Private genomics</h3>
-            <p>BGV/BFV pipelines run GWAS statistical tests over encrypted genotype vectors. Demonstrated yearly in the iDASH competition with HElib BGV.</p>
+            <p>BGV/BFV pipelines run GWAS statistical tests over encrypted genotype vectors. The iDASH competition has set tasks of this kind.</p>
             <h3>Encrypted ML inference</h3>
             <p>Neural networks evaluate encrypted inputs; the model owner learns nothing about the data. Research: CryptoNets (Microsoft, 2016), HEAR, Pegasus.</p>
           </div>
@@ -354,13 +354,13 @@ app.innerHTML = `
             <h3>Financial privacy</h3>
             <p>Banks compute aggregate statistics over encrypted customer records for regulatory reporting without exposing any single record.</p>
             <h3>The readiness trend</h3>
-            <p>2016: hours per operation. 2020: seconds. 2024: milliseconds for integer addition, ~100&nbsp;ms for multiplication. GPU acceleration brings select workloads to real time.</p>
+            <p>Refreshing a ciphertext by bootstrapping took from 30 seconds to 30 minutes in the first full implementation of Gentry's scheme (<a href="https://eprint.iacr.org/2010/520">Gentry &amp; Halevi, 2010</a>). By 2016 a bit-level scheme did it in under 0.1 seconds (<a href="https://eprint.iacr.org/2016/870">Chillotti et al., 2016</a>). The schemes, parameters and machines differ, so this shows a trend, not one benchmark.</p>
           </div>
         </div>
         <div class="vote-demo">
           <h3>Try it live: an encrypted vote tally</h3>
           <p>
-            Ten voters each cast a secret Yes/No ballot. The server encrypts every ballot, sums the ciphertexts with
+            Ten voters each cast a secret Yes/No ballot. Each ballot is encrypted before it reaches the server. The server sums the ciphertexts with
             homomorphic addition, and <strong>only the final tally is ever decrypted</strong> — no individual vote is
             revealed, and the budget barely moves because addition is cheap. Click a chip to flip that vote.
           </p>
@@ -891,7 +891,7 @@ for (const id of ['batch-a', 'batch-b']) {
   const total = performance.now() - start
   const per = (total / reps).toFixed(3)
   ;(document.querySelector('[data-e5-time]') as HTMLElement).textContent =
-    `Toy BFV add+decrypt: ${per} ms/op over ${reps} runs (last result = ${out}). Production SEAL is similar for add; multiplication is ~100× costlier.`
+    `Toy BFV add+decrypt: ${per} ms/op over ${reps} runs (last result = ${out}). This times the toy only and says nothing about a production library.`
 })
 
 // ── Exhibit 5: parameter explorer ──────────────────────────────────────────
